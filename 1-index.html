@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mayar, Jumuah Mubarak.</title>
+<meta name="theme-color" content="#07070a">
+<meta name="description" content="Mayar, Jumuah Mubarak.">
+<meta property="og:title" content="Mayar, Jumuah Mubarak.">
+<meta property="og:type" content="video.other">
+<meta property="og:video" content="https://darkcp0.github.io/mayar-jumua/mayar.mp4">
+<meta property="og:image" content="https://darkcp0.github.io/mayar-jumua/poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0e'/%3E%3Cpath d='M39 13a19 19 0 1 0 0 38 15 15 0 0 1 0-38z' fill='%23e9d2a4'/%3E%3Ccircle cx='47' cy='21' r='2.6' fill='%23e9d2a4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#f9f1e6;
+    --gold:#eddab4;
+    --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{height:100%;background:#07070a}
+  body{
+    margin:0;
+    font-family:var(--serif);
+    color:var(--ivory);
+    background:#07070a;
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ---------- stage ---------- */
+  #stage{
+    position:fixed;left:0;top:0;width:100%;
+    height:100vh;
+    overflow:hidden;
+    isolation:isolate;
+    perspective:1500px;
+    perspective-origin:50% 42%;
+    background:radial-gradient(130% 95% at 50% 28%,#15141b 0%,#0a0a0d 46%,#050507 100%);
+  }
+  @supports (height:100dvh){#stage{height:100dvh}}
+
+  .scene{
+    position:absolute;inset:0;
+    transform-style:preserve-3d;
+    transform:rotateX(0deg) rotateY(0deg) scale(1.07);
+    will-change:transform;
+    backface-visibility:hidden;
+  }
+
+  /* soft light behind the whole scene */
+  .backglow{
+    position:absolute;inset:-14%;
+    transform:translateZ(-280px);
+    background:
+      radial-gradient(58% 34% at 50% 52%,rgba(236,214,172,.26),rgba(236,214,172,0) 72%),
+      radial-gradient(66% 40% at 50% 16%,rgba(150,180,214,.14),rgba(150,180,214,0) 74%),
+      radial-gradient(60% 34% at 50% 88%,rgba(120,96,150,.12),rgba(120,96,150,0) 74%);
+    filter:blur(26px);
+    opacity:.95;
+  }
+
+  /* video plane */
+  .media{
+    position:absolute;inset:0;
+    transform:translateZ(0);
+    overflow:hidden;
+    background:#050507;
+  }
+  #v{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+    background:#050507;
+  }
+  .poster{
+    position:absolute;inset:0;
+    background:#050507 url('./poster.jpg') center/cover no-repeat;
+    opacity:1;
+    transition:opacity 1s ease;
+    will-change:opacity;
+  }
+  .poster.gone{opacity:0}
+
+  /* travelling light on the video plane */
+  .sheen{
+    position:absolute;inset:-18%;
+    transform:translateZ(46px);
+    background:linear-gradient(112deg,
+      rgba(255,255,255,0) 34%,
+      rgba(255,255,255,.055) 46%,
+      rgba(237,218,180,.065) 52%,
+      rgba(255,255,255,0) 66%);
+    animation:sweep 17s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes sweep{
+    0%,100%{transform:translateZ(46px) translateX(-12%)}
+    50%{transform:translateZ(46px) translateX(12%)}
+  }
+
+  /* the two lines */
+  .copy{
+    position:absolute;left:0;right:0;top:0;
+    padding:calc(env(safe-area-inset-top,0px) + 9vh) 6vw 0;
+    transform:translateZ(120px);
+    text-align:center;
+    pointer-events:none;
+  }
+  h1{margin:0;font-weight:300}
+  .l1{
+    display:block;
+    font-size:clamp(2.9rem,13.5vw,6.2rem);
+    font-style:italic;
+    font-weight:300;
+    line-height:1;
+    letter-spacing:.005em;
+    color:var(--ivory);
+    text-shadow:
+      0 1px 2px rgba(0,0,0,.45),
+      0 6px 22px rgba(0,0,0,.55),
+      0 14px 60px rgba(0,0,0,.55),
+      0 0 90px rgba(237,218,180,.18);
+    animation:rise 1.6s cubic-bezier(.16,.84,.3,1) .2s both;
+  }
+  .l2{
+    display:block;
+    margin-top:.42em;
+    font-size:clamp(.9rem,3.9vw,1.5rem);
+    font-weight:400;
+    letter-spacing:.42em;
+    text-indent:.42em;
+    text-transform:uppercase;
+    color:var(--gold);
+    text-shadow:
+      0 1px 2px rgba(0,0,0,.6),
+      0 5px 20px rgba(0,0,0,.65),
+      0 0 60px rgba(237,218,180,.14);
+    animation:rise 1.6s cubic-bezier(.16,.84,.3,1) .72s both;
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(20px);filter:blur(7px)}
+    to{opacity:1;transform:translateY(0);filter:blur(0)}
+  }
+
+  /* ---------- flat overlays ---------- */
+  .scrim{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(180deg,rgba(4,4,6,.60) 0%,rgba(4,4,6,.26) 20%,rgba(4,4,6,0) 40%),
+      linear-gradient(0deg,rgba(4,4,6,.52) 0%,rgba(4,4,6,0) 26%);
+  }
+  .vignette{
+    position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(118% 86% at 50% 44%,rgba(0,0,0,0) 36%,rgba(0,0,0,.42) 76%,rgba(0,0,0,.80) 100%);
+    mix-blend-mode:multiply;
+  }
+  .grain{
+    position:absolute;inset:0;pointer-events:none;opacity:.05;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- controls ---------- */
+  .ctl{
+    position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%);
+    display:flex;flex-direction:column;align-items:center;gap:20px;
+    z-index:5;
+    transition:opacity .7s ease,transform .7s ease;
+  }
+  .ctl.hide{opacity:0;transform:translate(-50%,-50%) scale(.9);pointer-events:none}
+  .play{
+    width:clamp(76px,19vw,94px);height:clamp(76px,19vw,94px);
+    padding:0;border-radius:50%;
+    border:1px solid rgba(249,241,230,.42);
+    background:radial-gradient(circle at 50% 32%,rgba(249,241,230,.22),rgba(249,241,230,.06) 58%,rgba(0,0,0,.28));
+    -webkit-backdrop-filter:blur(10px) saturate(125%);
+    backdrop-filter:blur(10px) saturate(125%);
+    display:grid;place-items:center;cursor:pointer;
+    animation:pulse 3.6s ease-out infinite;
+    transition:transform .25s ease;
+    box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.34);
+  }
+  .play:active{transform:scale(.95)}
+  .play svg{width:34%;height:34%;margin-left:9%;fill:var(--ivory);filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+  @keyframes pulse{
+    0%{box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.34),0 0 0 0 rgba(237,218,180,.34)}
+    72%{box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.34),0 0 0 26px rgba(237,218,180,0)}
+    100%{box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.34),0 0 0 0 rgba(237,218,180,0)}
+  }
+  .hint{
+    font-size:clamp(.62rem,2.5vw,.78rem);
+    letter-spacing:.34em;
+    text-indent:.34em;
+    text-transform:uppercase;
+    color:rgba(249,241,230,.82);
+    text-shadow:0 2px 12px rgba(0,0,0,.8);
+    margin:0;
+  }
+
+  .mute{
+    position:absolute;
+    right:calc(env(safe-area-inset-right,0px) + 16px);
+    top:calc(env(safe-area-inset-top,0px) + 16px);
+    width:42px;height:42px;
+    padding:0;border-radius:50%;
+    border:1px solid rgba(249,241,230,.24);
+    background:rgba(10,10,14,.34);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    display:grid;place-items:center;cursor:pointer;
+    z-index:6;
+    opacity:0;pointer-events:none;
+    transition:opacity .6s ease,transform .2s ease;
+  }
+  .mute.show{opacity:1;pointer-events:auto}
+  .mute:active{transform:scale(.94)}
+  .mute svg{width:18px;height:18px;fill:none;stroke:rgba(249,241,230,.9);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .mute .off{display:none}
+  .mute.muted .on{display:none}
+  .mute.muted .off{display:block}
+
+  @media (prefers-reduced-motion: reduce){
+    .l1,.l2{animation:none}
+    .sheen{animation:none}
+    .play{animation:none}
+    .ctl,.mute,.poster{transition-duration:.2s}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="scene" id="scene">
+    <div class="backglow"></div>
+    <div class="media">
+      <video id="v" playsinline webkit-playsinline preload="auto" poster="./poster.jpg" src="./mayar.mp4"></video>
+      <div class="poster" id="poster"></div>
+    </div>
+    <div class="sheen"></div>
+    <div class="copy">
+      <h1><span class="l1">Mayar,</span><span class="l2">Jumuah Mubarak.</span></h1>
+    </div>
+  </div>
+
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+
+  <div class="ctl" id="ctl">
+    <button class="play" id="play" type="button" aria-label="Play the video with sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg>
+    </button>
+    <p class="hint" id="hint">Tap to play with sound</p>
+  </div>
+
+  <button class="mute" id="mute" type="button" aria-label="Mute sound" aria-pressed="false">
+    <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path d="M16 10l4.5 4.5M20.5 10L16 14.5"/></svg>
+  </button>
+</div>
+
+<script>
+(function(){
+  var v       = document.getElementById('v');
+  var poster  = document.getElementById('poster');
+  var ctl     = document.getElementById('ctl');
+  var playBtn = document.getElementById('play');
+  var hint    = document.getElementById('hint');
+  var muteBtn = document.getElementById('mute');
+  var scene   = document.getElementById('scene');
+  var reduce  = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  var started = false;
+  var raf = null;
+  var tx = 0, ty = 0, cx = 0, cy = 0, lastInput = 0;
+  var MAX = 5;
+
+  /* ---------- playback ---------- */
+  function begin(){
+    if(started){ return; }
+    started = true;
+    v.muted = false;
+    v.volume = 1;
+    var p = v.play();
+    if(p && p.then){
+      p.then(function(){
+        muteBtn.classList.add('show');
+      }).catch(function(){
+        // very unlikely inside a tap; fall back to muted so the picture still moves
+        v.muted = true;
+        muteBtn.classList.add('muted','show');
+        v.play().catch(function(){});
+      });
+    }
+    poster.classList.add('gone');
+    ctl.classList.add('hide');
+    if(!reduce.matches){ enableTilt(); }
+  }
+
+  playBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    begin();
+  });
+
+  v.addEventListener('ended', function(){
+    started = false;
+    hint.textContent = 'Play again';
+    poster.classList.add('gone');
+    ctl.classList.remove('hide');
+    muteBtn.classList.remove('show');
+  });
+
+  /* tap the picture to pause / resume once it is playing */
+  document.getElementById('stage').addEventListener('click', function(){
+    if(!started){ return; }
+    if(v.paused){ v.play().catch(function(){}); }
+    else { v.pause(); }
+  });
+
+  muteBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    v.muted = !v.muted;
+    muteBtn.classList.toggle('muted', v.muted);
+    muteBtn.setAttribute('aria-pressed', v.muted ? 'true' : 'false');
+    muteBtn.setAttribute('aria-label', v.muted ? 'Unmute sound' : 'Mute sound');
+  });
+
+  /* ---------- depth: tilt + gentle idle drift ---------- */
+  function apply(){
+    scene.style.transform =
+      'rotateX(' + cy.toFixed(3) + 'deg) rotateY(' + cx.toFixed(3) + 'deg) scale(1.07)';
+  }
+
+  function loop(ts){
+    if(!reduce.matches){
+      if(ts - lastInput > 2600){
+        tx = Math.sin(ts / 5400) * 1.7;
+        ty = Math.cos(ts / 6900) * 1.2 - 0.5;
+      }
+      cx += (tx - cx) * 0.075;
+      cy += (ty - cy) * 0.075;
+      apply();
+    }
+    raf = document.hidden ? null : requestAnimationFrame(loop);
+  }
+
+  function enableTilt(){
+    if(raf){ return; }
+    raf = requestAnimationFrame(loop);
+
+    window.addEventListener('pointermove', function(e){
+      if(e.pointerType === 'touch'){ return; }
+      lastInput = performance.now();
+      tx = ((e.clientX / window.innerWidth) - 0.5) * 2 * MAX;
+      ty = -((e.clientY / window.innerHeight) - 0.5) * 2 * MAX * 0.65;
+    }, {passive:true});
+
+    window.addEventListener('deviceorientation', function(e){
+      if(e.gamma === null && e.beta === null){ return; }
+      lastInput = performance.now();
+      var g = Math.max(-1, Math.min(1, (e.gamma || 0) / 22));
+      var b = Math.max(-1, Math.min(1, ((e.beta || 0) - 48) / 26));
+      tx = g * MAX * 0.9;
+      ty = -b * MAX * 0.55;
+    }, {passive:true});
+
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden && !raf){ raf = requestAnimationFrame(loop); }
+    });
+  }
+
+  /* iOS needs the motion permission asked inside a gesture */
+  playBtn.addEventListener('click', function(){
+    if(typeof DeviceOrientationEvent !== 'undefined' &&
+       typeof DeviceOrientationEvent.requestPermission === 'function'){
+      DeviceOrientationEvent.requestPermission().catch(function(){});
+    }
+  });
+
+  if(!reduce.matches){ enableTilt(); }
+})();
+</script>
+</body>
+</html>
