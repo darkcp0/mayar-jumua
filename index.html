@@ -171,7 +171,7 @@
   .ctl{
     position:absolute;left:50%;top:50%;
     transform:translate(-50%,-50%);
-    display:flex;flex-direction:column;align-items:center;gap:20px;
+    display:flex;flex-direction:column;align-items:center;gap:26px;
     z-index:5;
     transition:opacity .7s ease,transform .7s ease;
   }
@@ -226,6 +226,22 @@
   .mute .off{display:none}
   .mute.muted .on{display:none}
   .mute.muted .off{display:block}
+
+  /* wide screens: keep the whole frame, let the poster glow behind it */
+  @media (min-aspect-ratio: 4/5){
+    #stage{
+      background:
+        linear-gradient(rgba(6,6,9,.82),rgba(7,7,10,.90)),
+        url('./poster.jpg') center/cover no-repeat,
+        #07070a;
+    }
+    .media{background:transparent}
+    #v{object-fit:contain;background:transparent}
+    .poster{background-size:contain;background-color:transparent}
+    .l1{font-size:clamp(2.4rem,5vw,4.4rem)}
+    .l2{font-size:clamp(.8rem,1.5vw,1.2rem);letter-spacing:.38em;text-indent:.38em}
+    .copy{padding-top:calc(env(safe-area-inset-top,0px) + 7vh)}
+  }
 
   @media (prefers-reduced-motion: reduce){
     .l1,.l2{animation:none}
