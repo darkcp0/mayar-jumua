@@ -172,7 +172,7 @@
     position:absolute;left:50%;top:50%;
     transform:translate(-50%,-50%);
     width:max-content;max-width:88vw;
-    display:flex;flex-direction:column;align-items:center;gap:26px;
+    display:flex;flex-direction:column;align-items:center;
     z-index:5;
     transition:opacity .7s ease,transform .7s ease;
   }
@@ -195,16 +195,6 @@
     0%{box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.34),0 0 0 0 rgba(237,218,180,.34)}
     72%{box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.34),0 0 0 26px rgba(237,218,180,0)}
     100%{box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.34),0 0 0 0 rgba(237,218,180,0)}
-  }
-  .hint{
-    white-space:nowrap;
-    font-size:clamp(.62rem,2.5vw,.78rem);
-    letter-spacing:.34em;
-    text-indent:.34em;
-    text-transform:uppercase;
-    color:rgba(249,241,230,.82);
-    text-shadow:0 2px 12px rgba(0,0,0,.8);
-    margin:0;
   }
 
   .mute{
@@ -276,7 +266,6 @@
     <button class="play" id="play" type="button" aria-label="Play the video with sound">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg>
     </button>
-    <p class="hint" id="hint">Tap to play with sound</p>
   </div>
 
   <button class="mute" id="mute" type="button" aria-label="Mute sound" aria-pressed="false">
@@ -291,7 +280,6 @@
   var poster  = document.getElementById('poster');
   var ctl     = document.getElementById('ctl');
   var playBtn = document.getElementById('play');
-  var hint    = document.getElementById('hint');
   var muteBtn = document.getElementById('mute');
   var scene   = document.getElementById('scene');
   var reduce  = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -330,7 +318,7 @@
 
   v.addEventListener('ended', function(){
     started = false;
-    hint.textContent = 'Play again';
+    playBtn.setAttribute('aria-label','Play the video again with sound');
     poster.classList.add('gone');
     ctl.classList.remove('hide');
     muteBtn.classList.remove('show');
