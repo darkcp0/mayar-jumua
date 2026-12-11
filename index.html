@@ -229,11 +229,12 @@
 
   /* wide screens: keep the whole frame, let the poster glow behind it */
   @media (min-aspect-ratio: 4/5){
-    #stage{
-      background:
-        linear-gradient(rgba(6,6,9,.82),rgba(7,7,10,.90)),
-        url('./poster.jpg') center/cover no-repeat,
-        #07070a;
+    #stage{background:#07070a}
+    #stage::before{
+      content:"";position:absolute;inset:-8%;
+      background:url('./poster.jpg') center/cover no-repeat;
+      filter:blur(32px) brightness(.46) saturate(.85);
+      transform:translateZ(0);
     }
     .media{background:transparent}
     #v{object-fit:contain;background:transparent}
